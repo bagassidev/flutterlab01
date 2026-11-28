@@ -1,19 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 class ButtonWithText extends StatelessWidget {
-  const ButtonWithText({
-    super.key,
-    required this.color,
-    required this.icon,
-    required this.label,
-  });
+  const ButtonWithText({super.key, required this.icon, required this.label});
 
-  final Color color;
   final IconData icon;
   final String label;
 
   @override
   Widget build(BuildContext context) {
+    final Color color = Theme.of(context).colorScheme.primary;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -23,11 +19,7 @@ class ButtonWithText extends StatelessWidget {
           padding: const EdgeInsets.only(top: 8),
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w400,
-              color: color,
-            ),
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
           ),
         ),
       ],

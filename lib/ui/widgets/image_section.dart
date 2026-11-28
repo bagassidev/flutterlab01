@@ -7,6 +7,9 @@ class ImageSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(image, width: 600, height: 240, fit: BoxFit.cover);
+    return Hero(
+      tag: image,
+      child: Image.network(image, width: 600, height: 240, fit: BoxFit.cover),
+    );
   }
 }

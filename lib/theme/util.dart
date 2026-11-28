@@ -1,28 +1,26 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:material_ui/src/text_theme.dart';
 
-TextTheme createTextTheme(
-  BuildContext context,
-  String bodyFontString,
-  String displayFontString,
-) {
-  TextTheme baseTextTheme = Theme.of(context).textTheme;
-  TextTheme bodyTextTheme = GoogleFonts.getTextTheme(
+TextTheme createTextTheme(BuildContext context,
+    String bodyFontString,
+    String displayFontString,) {
+  TextTheme baseTextTheme = Theme
+      .of(context)
+      .textTheme;
+/*  TextTheme bodyTextTheme = GoogleFonts.getTextTheme(
     bodyFontString,
     baseTextTheme,
   );
   TextTheme displayTextTheme = GoogleFonts.getTextTheme(
     displayFontString,
     baseTextTheme,
-  );
-  TextTheme textTheme = displayTextTheme.copyWith(
-    bodyLarge: bodyTextTheme.bodyLarge,
-    bodyMedium: bodyTextTheme.bodyMedium,
-    bodySmall: bodyTextTheme.bodySmall,
-    labelLarge: bodyTextTheme.labelLarge,
-    labelMedium: bodyTextTheme.labelMedium,
-    labelSmall: bodyTextTheme.labelSmall,
+  );*/
+  TextTheme textTheme = baseTextTheme.copyWith(
+    bodyLarge: baseTextTheme.bodyLarge,
+    bodyMedium: baseTextTheme.bodyMedium,
+    bodySmall: baseTextTheme.bodySmall,
+    labelLarge: baseTextTheme.labelLarge,
+    labelMedium: baseTextTheme.labelMedium,
+    labelSmall: baseTextTheme.labelSmall,
   );
   return textTheme;
 }

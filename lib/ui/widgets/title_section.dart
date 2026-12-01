@@ -1,3 +1,4 @@
+import 'package:flutterlab01/ui/widgets/favorite_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class TitleSection extends StatelessWidget {
@@ -22,16 +23,24 @@ class TitleSection extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
                     name,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.primary,
+                      fontSize: TextTheme.of(context).headlineSmall?.fontSize,
+                    ),
                   ),
                 ),
-                Text(location, style: TextStyle(color: Color(0xFF2563eb))),
+                Text(
+                  location,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.secondary,
+                  ),
+                ),
               ],
             ),
           ),
           /*3*/
-          Icon(Icons.star, color: Colors.red[500]),
-          const Text('41'),
+          FavoriteWidget(),
         ],
       ),
     );

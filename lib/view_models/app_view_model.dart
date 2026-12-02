@@ -17,9 +17,18 @@ class AppViewModel extends ValueNotifier {
     await FlutterEdgeAi.initialize(inferenceEngines: [LiteRtLmEngine()]);
 
     await FlutterEdgeAi.installModel(
-      modelType: ModelType.gemma4,
-      fileType: ModelFileType.litertlm,
-    ).fromAsset("assets/models/gemma-4-E2B-it.litertlm").install();
+          modelType: ModelType.gemma4,
+          fileType: ModelFileType.litertlm,
+        )
+        //.fromAsset("assets/models/gemma-4-E2B-it.litertlm").install();
+        .fromNetwork(
+          "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm",
+        )
+        .withProgress((progress) {
+          print("Download progress: $progress%");
+        })
+        .install();
+
     isModelInstalled.value = true;
   }
 

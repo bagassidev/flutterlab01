@@ -1,11 +1,11 @@
 name: Build Android APK
 
 on:
-  #  push:
-  #    branches: [main]
+  push:
+    branches: [ autobuild ]
   #  pull_request:
   #    branches: [main]
-  workflow_dispatch:
+#  workflow_dispatch:
 
 permissions:
   contents: read

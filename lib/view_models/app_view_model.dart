@@ -14,20 +14,24 @@ class AppViewModel extends ValueNotifier {
   void initializeModel() async {
     isModelInstalled.value = false;
 
-    await FlutterEdgeAi.initialize(inferenceEngines: [LiteRtLmEngine()]);
+    await FlutterEdgeAi.initialize(
+      inferenceEngines: [LiteRtLmEngine(), BuiltInAiEngine()],
+    );
 
-    await FlutterEdgeAi.installModel(
-          modelType: ModelType.gemma4,
-          fileType: ModelFileType.litertlm,
-        )
-        //.fromAsset("assets/models/gemma-4-E2B-it.litertlm").install();
-        .fromNetwork(
-          "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm",
-        )
-        .withProgress((progress) {
-          print("Download progress: $progress%");
-        })
-        .install();
+    // await FlutterEdgeAi.installModel(
+    //       modelType: ModelType.gemma4,
+    //       fileType: ModelFileType.builtIn,
+    //     )
+    //     //.fromAsset("assets/models/gemma-4-E2B-it.litertlm").install();
+    //     // .fromNetwork(
+    //     //   "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm",
+    //     // )
+    //     // .withProgress((progress) {
+    //     //   print("Download progress: $progress%");
+    //     // })
+    //     .install();
+
+    await checkLocalModel();
 
     isModelInstalled.value = true;
   }
@@ -45,6 +49,8 @@ class AppViewModel extends ValueNotifier {
   Future<void> checkLocalModel() async {
     final status = await BuiltInAi.availability();
 
+    debugPrint("-------- $status");
+
     switch (status) {
       case BuiltInAiAvailability.available:
         break;
@@ -55,7 +61,7 @@ class AppViewModel extends ValueNotifier {
       default:
         // unavailable* (par exemple unavailableDeviceUnsupported sur émulateur)
         // Repli : modèle Gemma téléchargé, ou fonction désactivée
-        await _installGemma4();
+        //await _installGemma4();
         break;
     }
   }

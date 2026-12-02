@@ -16,8 +16,8 @@ class _ChatPageState extends State<ChatPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('KuntigiAI')),
       body: LlmChatView(
-        provider: GemmaLocalProvider(),
-        // provider: GeminiNanoProvider(),
+        // provider: GemmaLocalProvider(),
+        provider: GeminiNanoProvider(),
         welcomeMessage:
             "👋 Bienvenue ! Je suis votre guide pour explorer le Burkina Faso : sites, culture, festivals, conseils pratiques... "
             "Où souhaitez-vous partir à la découverte ? 🌍",
